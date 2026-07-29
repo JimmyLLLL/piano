@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://api.counterapi.dev">
+<link rel="dns-prefetch" href="https://api.counterapi.dev">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0b0f">
+<meta name="description" content="Free online piano keyboard — play piano in your browser! 2 octaves, 8 instrument sounds, record & playback, demo songs. Use mouse or keyboard. No signup, works offline.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jimmywithfiona.com/piano/">
+<meta name="keywords" content="online piano, virtual piano, play piano, piano keyboard, web piano, piano online free, piano simulator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Online Piano">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Online Piano — Play Piano in Your Browser | Free Virtual Keyboard">
+<meta property="og:description" content="Play piano online for free! 2 octaves, 8 instruments, record & playback, demo songs. Use mouse or keyboard. No signup.">
+<meta property="og:url" content="https://jimmywithfiona.com/piano/">
+<meta property="og:image" content="https://jimmywithfiona.com/piano/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Online Piano — Free Virtual Keyboard">
+<meta name="twitter:description" content="Play piano in your browser! 8 instruments, record, demo songs. Free, no signup.">
+<meta name="twitter:image" content="https://jimmywithfiona.com/piano/og.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1840337371416691" crossorigin="anonymous"></script>
+<title>Online Piano — Play Piano in Your Browser | Free Virtual Keyboard</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Online Piano","url":"https://jimmywithfiona.com/piano/","description":"Free online piano keyboard. Play piano in your browser with 8 instrument sounds, recording, and demo songs.","applicationCategory":"MusicApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I play piano with my keyboard?","acceptedAnswer":{"@type":"Answer","text":"Yes! Use the A-K row for white keys and W-U for black keys. The on-screen labels show which keys to press."}},{"@type":"Question","name":"What instruments are available?","acceptedAnswer":{"@type":"Answer","text":"Piano, organ, synthesizer, guitar, flute, violin, trumpet, and bell — all generated using the Web Audio API."}},{"@type":"Question","name":"Can I record and play back my music?","acceptedAnswer":{"@type":"Answer","text":"Yes! Click Record, play your melody, then click Stop and Play to hear it back."}},{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can tap the keys on your phone or tablet. Touch support is fully implemented."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jimmywithfiona.com/"},{"@type":"ListItem","position":2,"name":"Online Piano","item":"https://jimmywithfiona.com/piano/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Online Piano","url":"https://jimmywithfiona.com/piano/","isPartOf":{"@type":"WebSite","name":"Online Piano","url":"https://jimmywithfiona.com/piano/"}}
+</script>
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" href="/piano/">🎹 Online Piano</a>
+    <div class="nav-links">
+        <a href="/piano/" class="active">Play</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+        <a href="/">🏠 Home</a>
+    </div>
+</nav>
+<main>
+<!-- AdSense Ad Unit -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-1840337371416691"
+     data-ad-slot="5549785669"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+    <h1>Online Piano 🎹</h1>
+    <p class="subtitle">Play piano in your browser — 8 instruments, record & playback, demo songs.</p>
+
+    <div class="controls">
+        <div class="control-group">
+            <label>Instrument</label>
+            <select id="instrument">
+                <option value="piano">🎹 Piano</option>
+                <option value="organ">⛪ Organ</option>
+                <option value="synth">🎛️ Synth</option>
+                <option value="guitar">🎸 Guitar</option>
+                <option value="flute">🪈 Flute</option>
+                <option value="violin">🎻 Violin</option>
+                <option value="trumpet">🎺 Trumpet</option>
+                <option value="bell">🔔 Bell</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label>Volume</label>
+            <input type="range" id="volume" min="0" max="100" value="50" style="width:80px;accent-color:var(--accent)">
+        </div>
+        <div class="control-group">
+            <button class="btn btn-rec" id="recBtn" onclick="toggleRecord()">⏺ Record</button>
+            <button class="btn btn-play" id="playBtn" onclick="playRecording()" disabled>▶ Play</button>
+            <button class="btn btn-secondary" onclick="clearRecording()">🗑️ Clear</button>
+        </div>
+    </div>
+
+    <div class="piano-wrap">
+        <div class="piano" id="piano"></div>
+        <div class="now-playing" id="nowPlaying"></div>
+    </div>
+
+    <h2>Demo Songs</h2>
+    <div class="song-list" id="songList"></div>
+
+    <div class="stats-footer">👁️ Views <strong id="pv">-</strong><span class="stat-divider">|</span>👤 Visitors <strong id="uv">-</strong></div>
+
+    <div class="seo-section">
+        <h2>Free Online Piano</h2>
+        <p>Play piano right in your browser — no download, no signup, completely free. Our virtual piano features 2 octaves (14 white keys + 10 black keys), 8 instrument sounds, recording and playback, and built-in demo songs. Use your mouse, touch screen, or computer keyboard to play.</p>
+        <h2>How to Play</h2>
+        <p>Click or tap the keys to play notes. You can also use your computer keyboard — the on-screen labels show which keys map to which notes. Use the A, S, D, F, G, H, J, K row for white keys and W, E, T, Y, U for black keys. Adjust the volume and switch instruments from the control panel above.</p>
+        <h2>Instruments</h2>
+        <ul>
+            <li><strong>Piano</strong> — Classic grand piano sound with rich harmonics</li>
+            <li><strong>Organ</strong> — Church organ with sustained tones</li>
+            <li><strong>Synth</strong> — Electronic synthesizer with sharp attack</li>
+            <li><strong>Guitar</strong> — Acoustic guitar with string resonance</li>
+            <li><strong>Flute</strong> — Breath-like woodwind tone</li>
+            <li><strong>Violin</strong> — Bowed string instrument</li>
+            <li><strong>Trumpet</strong> — Bright brass sound</li>
+            <li><strong>Bell</strong> — Tuned bell with long decay</li>
+        </ul>
+        <h2>Recording & Playback</h2>
+        <p>Click the Record button to start recording your performance. Play any melody using mouse, keyboard, or touch. Click Stop to finish, then Play to hear your recording back. Recordings capture note timing, so your rhythm is preserved. Clear to start fresh.</p>
+        <h2>Demo Songs</h2>
+        <p>Try built-in demo songs including Twinkle Twinkle Little Star, Happy Birthday, Ode to Joy, Jingle Bells, and Für Elise. Click any song to hear it played automatically — the keys light up as each note plays.</p>
+        <h2>Keyboard Shortcuts</h2>
+        <ul>
+            <li><strong>White keys:</strong> A S D F G H J K (C D E F G A B C)</li>
+            <li><strong>Black keys:</strong> W E T Y U (C# D# F# G# A#)</li>
+            <li><strong>Higher octave:</strong> L ; (C D) and P (C#)</li>
+        </ul>
+        <h2>Privacy</h2>
+        <p>All audio is generated in real-time using the Web Audio API. No audio is recorded on any server. Your recordings are stored only in your browser's memory and are lost when you close the page.</p>
+        <h2>Frequently Asked Questions</h2>
+        <p><strong>Can I play with my keyboard?</strong> — Yes, A-K for white keys, W-U for black keys.</p>
+        <p><strong>What instruments are available?</strong> — Piano, organ, synth, guitar, flute, violin, trumpet, and bell.</p>
+        <p><strong>Can I record?</strong> — Yes, click Record, play, then Play to hear it back.</p>
+        <p><strong>Does it work on mobile?</strong> — Yes, tap the keys on your phone or tablet.</p>
+    </div>
+</main>
+<footer>
+    <p><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a> · <a href="/">Home</a></p>
+    <p style="margin-top:0.4rem;">Online Piano © 2026 · Free virtual piano keyboard</p>
+    <div style="margin-top:0.6rem;font-size:0.72rem;opacity:0.6;">More: <a href="/firework-fun/">Firework Fun</a> · <a href="/typing-test/">Typing Test</a> · <a href="/wordle/">Wordle</a> · <a href="/ascii-art/">ASCII Art</a></div>
+</footer>
+<script src="js/counter.js" defer></script>
+<script>
+// === Audio Engine ===
+let audioCtx = null;
+let masterGain = null;
+let currentInstrument = "piano";
+
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.3;
+        masterGain.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+// Note frequencies (C4 to E6)
+const NOTE_FREQS = {
+    "C4":261.63,"C#4":277.18,"D4":293.66,"D#4":311.13,"E4":329.63,"F4":349.23,"F#4":369.99,
+    "G4":392.00,"G#4":415.30,"A4":440.00,"A#4":466.16,"B4":493.88,
+    "C5":523.25,"C#5":554.37,"D5":587.33,"D#5":622.25,"E5":659.25,"F5":698.46,"F#5":739.99,
+    "G5":783.99,"G#5":830.61,"A5":880.00,"A#5":932.33,"B5":987.77,
+    "C6":1046.50,"C#6":1108.73,"D6":1174.66,"D#6":1244.51,"E6":1318.51,
+};
+
+// Key mappings: keyboard key -> note
+const KEY_MAP = {
+    "a":"C4","w":"C#4","s":"D4","e":"D#4","d":"E4","f":"F4","t":"F#4",
+    "g":"G4","y":"G#4","h":"A4","u":"A#4","j":"B4",
+    "k":"C5","o":"C#5","l":"D5","p":"D#5",";":"E5",
+};
+
+// White and black keys layout
+const WHITE_KEYS = ["C4","D4","E4","F4","G4","A4","B4","C5","D5","E5","F5","G5","A5","B5","C6"];
+const BLACK_KEYS = [
+    {note:"C#4",after:"C4"},{note:"D#4",after:"D4"},{note:"F#4",after:"F4"},
+    {note:"G#4",after:"G4"},{note:"A#4",after:"A4"},{note:"C#5",after:"C5"},
+    {note:"D#5",after:"D5"},{note:"F#5",after:"F5"},{note:"G#5",after:"G5"},
+    {note:"A#5",after:"A5"},
+];
+
+// Find keyboard key for a note (reverse lookup)
+function keyForNote(note) {
+    for (const [k, n] of Object.entries(KEY_MAP)) {
+        if (n === note) return k.toUpperCase();
+    }
+    return "";
+}
+
+// Build piano UI
+const piano = document.getElementById("piano");
+
+function buildPiano() {
+    piano.innerHTML = "";
+    // White keys
+    WHITE_KEYS.forEach(note => {
+        const key = document.createElement("div");
+        key.className = "white-key";
+        key.dataset.note = note;
+        const kLabel = keyForNote(note);
+        key.innerHTML = `<span class="key-label">${kLabel}</span><span class="note-label">${note}</span>`;
+        key.addEventListener("mousedown", () => playNote(note));
+        key.addEventListener("touchstart", e => { e.preventDefault(); playNote(note); }, { passive: false });
+        piano.appendChild(key);
+    });
+
+    // Black keys (positioned absolutely)
+    const whiteKeyWidth = 100 / WHITE_KEYS.length;
+    BLACK_KEYS.forEach(bk => {
+        const idx = WHITE_KEYS.indexOf(bk.after);
+        if (idx === -1) return;
+        const key = document.createElement("div");
+        key.className = "black-key";
+        key.dataset.note = bk.note;
+        const kLabel = keyForNote(bk.note);
+        key.innerHTML = `<span class="key-label">${kLabel}</span>`;
+        key.style.left = `calc(${(idx + 1) * whiteKeyWidth}% - 15px + 8px)`;
+        key.addEventListener("mousedown", () => playNote(bk.note));
+        key.addEventListener("touchstart", e => { e.preventDefault(); playNote(bk.note); }, { passive: false });
+        piano.appendChild(key);
+    });
+}
+buildPiano();
+
+// === Play a note ===
+function playNote(note, duration) {
+    initAudio();
+    const freq = NOTE_FREQS[note];
+    if (!freq) return;
+
+    const now = audioCtx.currentTime;
+    const dur = duration || 0.8;
+    const vol = parseInt(document.getElementById("volume").value) / 100;
+
+    // Visual feedback
+    const keyEl = document.querySelector(`[data-note="${note}"]`);
+    if (keyEl) {
+        keyEl.classList.add("active");
+        setTimeout(() => keyEl.classList.remove("active"), dur * 1000);
+    }
+
+    // Now playing display
+    document.getElementById("nowPlaying").textContent = `♪ ${note}`;
+
+    // Synthesize based on instrument
+    playInstrument(freq, now, dur, vol * 0.5);
+
+    // Record
+    if (isRecording) {
+        recording.push({ note, time: Date.now() - recordStartTime });
+    }
+}
+
+function playInstrument(freq, startTime, duration, volume) {
+    const inst = document.getElementById("instrument").value;
+
+    switch (inst) {
+        case "piano": {
+            // Multiple oscillators for rich piano sound
+            [1, 2, 3].forEach((harm, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = i === 0 ? "triangle" : "sine";
+                osc.frequency.value = freq * harm;
+                const vol = volume / (harm * 2);
+                gain.gain.setValueAtTime(0, startTime);
+                gain.gain.linearRampToValueAtTime(vol, startTime + 0.005);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            });
+            break;
+        }
+        case "organ": {
+            [1, 2, 3, 4].forEach(harm => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.value = freq * harm;
+                const vol = volume / (harm * 1.5);
+                gain.gain.setValueAtTime(0, startTime);
+                gain.gain.linearRampToValueAtTime(vol, startTime + 0.02);
+                gain.gain.setValueAtTime(vol, startTime + duration - 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            });
+            break;
+        }
+        case "synth": {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+            osc.type = "sawtooth";
+            osc.frequency.value = freq;
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(freq * 4, startTime);
+            filter.frequency.exponentialRampToValueAtTime(freq, startTime + 0.2);
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(volume, startTime + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGain);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+            break;
+        }
+        case "guitar": {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(volume, startTime + 0.005);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.2);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(startTime);
+            osc.stop(startTime + duration * 1.2);
+            // Add slight detune for string effect
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+            osc2.type = "triangle";
+            osc2.frequency.value = freq * 1.005;
+            gain2.gain.setValueAtTime(0, startTime);
+            gain2.gain.linearRampToValueAtTime(volume * 0.5, startTime + 0.005);
+            gain2.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.2);
+            osc2.connect(gain2);
+            gain2.connect(masterGain);
+            osc2.start(startTime);
+            osc2.stop(startTime + duration * 1.2);
+            break;
+        }
+        case "flute": {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            // Breath envelope: slow attack, long sustain
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(volume, startTime + 0.08);
+            gain.gain.setValueAtTime(volume, startTime + duration - 0.1);
+            gain.gain.linearRampToValueAtTime(0, startTime + duration);
+            // Add vibrato
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.value = 5;
+            lfoGain.gain.value = 3;
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(startTime);
+            lfo.start(startTime);
+            osc.stop(startTime + duration);
+            lfo.stop(startTime + duration);
+            break;
+        }
+        case "violin": {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.value = freq;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.value = freq * 3;
+            gain.gain.setValueAtTime(0, startTime);
+            gain.gain.linearRampToValueAtTime(volume * 0.7, startTime + 0.05);
+            gain.gain.setValueAtTime(volume * 0.7, startTime + duration - 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGain);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+            break;
+        }
+        case "trumpet": {
+            [1, 2].forEach(harm => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "square";
+                osc.frequency.value = freq * harm;
+                const vol = volume / (harm * 1.8);
+                gain.gain.setValueAtTime(0, startTime);
+                gain.gain.linearRampToValueAtTime(vol, startTime + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            });
+            break;
+        }
+        case "bell": {
+            [1, 2.76, 5.4].forEach((harm, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.value = freq * harm;
+                const vol = volume / Math.pow(harm, 1.5);
+                gain.gain.setValueAtTime(0, startTime);
+                gain.gain.linearRampToValueAtTime(vol, startTime + 0.002);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 3);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + duration * 3);
+            });
+            break;
+        }
+    }
+}
+
+// === Keyboard input ===
+const pressedKeys = new Set();
+document.addEventListener("keydown", e => {
+    const key = e.key.toLowerCase();
+    if (pressedKeys.has(key)) return;
+    if (KEY_MAP[key]) {
+        pressedKeys.add(key);
+        playNote(KEY_MAP[key]);
+    }
+});
+document.addEventListener("keyup", e => {
+    pressedKeys.delete(e.key.toLowerCase());
+});
+
+// === Recording ===
+let isRecording = false;
+let recording = [];
+let recordStartTime = 0;
+
+function toggleRecord() {
+    const btn = document.getElementById("recBtn");
+    if (!isRecording) {
+        isRecording = true;
+        recording = [];
+        recordStartTime = Date.now();
+        btn.innerHTML = "⏹ Stop";
+        btn.style.background = "linear-gradient(135deg,#666,#444)";
+        document.getElementById("playBtn").disabled = true;
+    } else {
+        isRecording = false;
+        btn.innerHTML = "⏺ Record";
+        btn.style.background = "";
+        if (recording.length > 0) {
+            document.getElementById("playBtn").disabled = false;
+        }
+    }
+}
+
+function playRecording() {
+    if (recording.length === 0) return;
+    recording.forEach(item => {
+        setTimeout(() => playNote(item.note, 0.5), item.time);
+    });
+}
+
+function clearRecording() {
+    recording = [];
+    document.getElementById("playBtn").disabled = true;
+    const btn = document.getElementById("recBtn");
+    if (isRecording) {
+        isRecording = false;
+        btn.innerHTML = "⏺ Record";
+        btn.style.background = "";
+    }
+}
+
+// === Demo Songs ===
+const SONGS = {
+    "twinkle": {
+        title: "Twinkle Twinkle Little Star",
+        meta: "Beginner · 17 notes",
+        notes: [
+            ["C4",400],["C4",400],["G4",400],["G4",400],["A4",400],["A4",400],["G4",800],
+            ["F4",400],["F4",400],["E4",400],["E4",400],["D4",400],["D4",400],["C4",800],
+            ["G4",400],["G4",400],["F4",400],["F4",400],["E4",400],["E4",400],["D4",800],
+            ["G4",400],["G4",400],["F4",400],["F4",400],["E4",400],["E4",400],["D4",800],
+        ],
+    },
+    "happy_birthday": {
+        title: "Happy Birthday",
+        meta: "Classic · 25 notes",
+        notes: [
+            ["C4",300],["C4",200],["D4",500],["C4",500],["F4",500],["E4",1000],
+            ["C4",300],["C4",200],["D4",500],["C4",500],["G4",500],["F4",1000],
+            ["C4",300],["C4",200],["C5",500],["A4",500],["F4",500],["E4",500],["D4",1000],
+            ["A#4",300],["A#4",200],["A4",500],["F4",500],["G4",500],["F4",1000],
+        ],
+    },
+    "ode_to_joy": {
+        title: "Ode to Joy",
+        meta: "Beethoven · 16 notes",
+        notes: [
+            ["E4",400],["E4",400],["F4",400],["G4",400],
+            ["G4",400],["F4",400],["E4",400],["D4",400],
+            ["C4",400],["C4",400],["D4",400],["E4",400],
+            ["E4",600],["D4",200],["D4",800],
+        ],
+    },
+    "jingle_bells": {
+        title: "Jingle Bells",
+        meta: "Holiday · 13 notes",
+        notes: [
+            ["E4",300],["E4",300],["E4",600],
+            ["E4",300],["E4",300],["E4",600],
+            ["E4",300],["G4",300],["C4",450],["D4",300],["E4",800],
+            ["F4",300],["F4",300],["F4",300],["F4",300],
+            ["F4",300],["E4",300],["E4",300],["E4",200],["E4",200],
+            ["E4",300],["D4",300],["D4",300],["E4",300],["D4",600],["G4",600],
+        ],
+    },
+    "furelise": {
+        title: "Für Elise",
+        meta: "Beethoven · 15 notes",
+        notes: [
+            ["E5",250],["D#5",250],["E5",250],["D#5",250],["E5",250],
+            ["B4",250],["D5",250],["C5",250],["A4",500],
+            ["C4",250],["E4",250],["A4",250],["B4",500],
+            ["E4",250],["G#4",250],["B4",250],["C5",500],
+        ],
+    },
+};
+
+// Build song list
+const songList = document.getElementById("songList");
+for (const [id, song] of Object.entries(SONGS)) {
+    const el = document.createElement("div");
+    el.className = "song-item";
+    el.innerHTML = `<div class="song-title">🎵 ${song.title}</div><div class="song-meta">${song.meta}</div>`;
+    el.onclick = () => playSong(id);
+    songList.appendChild(el);
+}
+
+let songPlaying = false;
+function playSong(id) {
+    if (songPlaying) return;
+    songPlaying = true;
+    const song = SONGS[id];
+    let delay = 0;
+    song.notes.forEach(([note, dur]) => {
+        setTimeout(() => {
+            playNote(note, dur / 1000 * 0.9);
+        }, delay);
+        delay += dur;
+    });
+    setTimeout(() => { songPlaying = false; }, delay + 500);
+}
+</script>
+</body>
+</html>
