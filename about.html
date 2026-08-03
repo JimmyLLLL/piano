@@ -28,5 +28,35 @@
 </main>
 <footer><p>© 2026 Online Piano · <a href="/">Home</a></p></footer>
 <script src="js/counter.js" defer></script>
+<!-- I18N-FULL -->
+<script>
+(function(){
+var lang=(navigator.language||navigator.userLanguage||'en').toLowerCase();
+if(!lang.startsWith('zh'))return;
+var ZH={"🎹 Online Piano":"🎹 在线钢琴","Play":"游玩","About":"关于","Privacy":"隐私","Contact":"联系","🏠 Home":"🏠 首页","About Online Piano":"关于在线钢琴","Free online piano keyboard — play piano in your browser with 8 instruments, recording, and demo songs. All audio is generated in real-time using the Web Audio API — no audio files, no uploads.":"免费的在线钢琴键盘 — 在浏览器中弹奏钢琴，支持8种乐器、录制和示范曲目。所有音频均使用 Web Audio API 实时生成 — 无音频文件、无需上传。","Features":"功能特点","2 octaves (14 white + 10 black keys)":"2个八度（14个白键 + 10个黑键）","8 instrument sounds: piano, organ, synth, guitar, flute, violin, trumpet, bell":"8种乐器音色：钢琴、风琴、合成器、吉他、长笛、小提琴、小号、钟琴","Record and playback your performance":"录制并回放你的演奏","5 demo songs with auto-play and key highlighting":"5首示范曲目，支持自动播放和按键高亮","Mouse, touch, and keyboard input":"鼠标、触摸和键盘输入","Adjustable volume":"可调节音量","100% client-side — no data collected":"100%客户端运行 — 不收集数据","Play Piano →":"弹奏钢琴 →","👁️ Views":"👁️ 浏览量","👤 Visitors":"👤 访客数","© 2026 Online Piano ·":"© 2026 在线钢琴 ·","Home":"首页"};
+function walk(node){
+if(node.nodeType===3){
+var t=node.textContent,k=t.trim();
+if(k&&ZH[k]){node.textContent=t.replace(k,ZH[k])}
+}else if(node.nodeType===1&&node.tagName!=='SCRIPT'&&node.tagName!=='STYLE'&&node.tagName!=='NOSCRIPT'){
+if(node.childNodes.length>1){
+var full=node.textContent.trim();
+if(ZH[full]){node.textContent=ZH[full];return}
+}
+for(var i=0;i<node.childNodes.length;i++){walk(node.childNodes[i])}
+}
+}
+walk(document.body);
+document.documentElement.lang='zh-CN';
+var mo=new MutationObserver(function(muts){
+muts.forEach(function(m){
+if(m.type==='childList'){m.addedNodes.forEach(function(n){walk(n)})}
+else if(m.type==='characterData'){walk(m.target)}
+});
+});
+mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<!-- /I18N-FULL -->
 </body>
 </html>
